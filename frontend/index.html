@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pakistan Constitution RAG — Legal Intelligence System</title>
+  <meta name="description"
+    content="AI-powered retrieval system for the Constitution of Pakistan. Ask legal questions and get grounded, article-cited answers." />
+  <meta name="theme-color" content="#00704A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════ NAVBAR ═══════════════════════════ -->
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="#00c678" stroke-width="1.5" />
+            <path d="M20 6 C13 6 8 11 8 18 C8 25 13 30 20 30 C24 30 27 28 29 25" stroke="#00c678" stroke-width="2"
+              fill="none" stroke-linecap="round" />
+            <path d="M24 10 L22 14" stroke="#00c678" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Constitution RAG</span>
+          <span class="brand-sub">Pakistan Legal Intelligence</span>
+        </div>
+      </div>
+
+      <nav class="navbar-actions" aria-label="Main navigation">
+        <div class="health-indicator" id="healthIndicator" title="API Status" aria-live="polite">
+          <span class="health-dot" id="healthDot"></span>
+          <span class="health-label" id="healthLabel">Connecting...</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <svg id="themeIconDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="themeIconLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="display:none">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+        <a href="/docs" target="_blank" class="nav-link" aria-label="API documentation">API Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════ HERO ════════════════════════════ -->
+  <section class="hero" aria-labelledby="heroHeading">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge" aria-label="Feature badge">
+        <span class="badge-dot"></span>
+        Hybrid RAG · ChromaDB · OpenRouter LLM
+      </div>
+      <h1 id="heroHeading" class="hero-title">
+        Ask the <span class="text-gradient">Constitution</span><br />of Pakistan
+      </h1>
+      <p class="hero-subtitle">
+        Grounded legal answers with article citations, retrieved from the full
+        constitutional text using structure-aware semantic search.
+      </p>
+
+      <!-- Stats bar -->
+      <div class="hero-stats" id="heroStats" aria-label="System statistics">
+        <div class="stat-item">
+          <span class="stat-value" id="statDocs">—</span>
+          <span class="stat-label">Indexed Chunks</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="statModel">—</span>
+          <span class="stat-label">LLM Model</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="statEmbedding">—</span>
+          <span class="stat-label">Embedding Model</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ QUERY PANEL ═════════════════════ -->
+  <main class="main-content" role="main">
+    <section class="query-section" aria-label="Query interface">
+      <div class="query-card" role="form" aria-labelledby="queryHeading">
+        <h2 id="queryHeading" class="sr-only">Ask a legal question</h2>
+
+        <!-- Mode toggle -->
+        <div class="mode-toggle" role="radiogroup" aria-label="Query mode">
+          <button class="mode-btn active" id="modeAsk" role="radio" aria-checked="true" data-mode="ask">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            Full Answer
+          </button>
+          <button class="mode-btn" id="modeRetrieve" role="radio" aria-checked="false" data-mode="retrieve">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            Retrieve Only
+          </button>
+        </div>
+
+        <!-- Query input -->
+        <div class="query-input-wrap">
+          <label for="queryInput" class="sr-only">Legal question</label>
+          <svg class="query-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <textarea id="queryInput" class="query-input" rows="3"
+            placeholder="e.g. What are the fundamental rights guaranteed by the Constitution? What does Article 25 say about equality?"
+            aria-label="Enter your legal question about the Constitution of Pakistan" autocomplete="off"
+            spellcheck="false"></textarea>
+          <button class="submit-btn" id="submitBtn" aria-label="Submit question">
+            <span class="submit-label">Ask</span>
+            <svg class="submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Controls row -->
+        <div class="controls-row">
+          <div class="slider-group" aria-label="Number of chunks to retrieve">
+            <label for="topKSlider" class="slider-label">
+              Retrieve <strong id="topKValue">5</strong> chunks
+            </label>
+            <input type="range" id="topKSlider" class="slider" min="1" max="15" value="5" step="1" aria-valuemin="1"
+              aria-valuemax="15" aria-valuenow="5" aria-label="Top-K chunks to retrieve" />
+          </div>
+
+          <div class="example-queries" aria-label="Example queries">
+            <span class="examples-label">Try:</span>
+            <button class="example-chip" data-q="What are the fundamental rights of citizens?"
+              aria-label="Example: fundamental rights">Fundamental Rights</button>
+            <button class="example-chip" data-q="What does Article 25 say about equality?"
+              aria-label="Example: Article 25 equality">Article 25 — Equality</button>
+            <button class="example-chip" data-q="How is the Prime Minister appointed?"
+              aria-label="Example: Prime Minister appointment">PM Appointment</button>
+            <button class="example-chip" data-q="What are the qualifications for a Member of Parliament?"
+              aria-label="Example: Parliament qualifications">Parliament Qualifications</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ RESULTS AREA ═══════════════════════════ -->
+    <section class="results-section" id="resultsSection" aria-label="Query results" aria-live="polite">
+
+      <!-- Error banner -->
+      <div class="error-banner" id="errorBanner" hidden role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span id="errorMessage">An error occurred.</span>
+      </div>
+
+      <!-- ─── Answer Panel (Full Answer mode) ─────────────────────────── -->
+      <div class="answer-panel" id="answerPanel" hidden>
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <h2 class="panel-title">Constitutional Answer</h2>
+          </div>
+          <div class="panel-meta" id="answerMeta"></div>
+        </div>
+        <div class="answer-body" id="answerBody" aria-live="polite"></div>
+        <div class="answer-footer" id="answerFooter"></div>
+      </div>
+
+      <!-- ─── Results Grid ─────────────────────────────────────────────── -->
+      <div class="results-header" id="resultsHeader" hidden>
+        <h2 class="results-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          Retrieved Chunks
+          <span class="results-count badge" id="resultsCount">0</span>
+        </h2>
+        <button class="collapse-btn" id="collapseChunks" aria-expanded="true" aria-controls="chunksGrid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="chunks-grid" id="chunksGrid" role="list" aria-label="Retrieved constitutional chunks"></div>
+
+      <!-- ─── Diagnostics Panel ─────────────────────────────────────────── -->
+      <div class="diagnostics-panel" id="diagnosticsPanel" hidden>
+        <button class="diagnostics-toggle" id="diagnosticsToggle" aria-expanded="false" aria-controls="diagnosticsBody">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          Diagnostics
+          <span class="diag-badge" id="diagBadge"></span>
+        </button>
+        <div class="diagnostics-body" id="diagnosticsBody" hidden>
+          <div class="diag-grid" id="diagGrid"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════ FOOTER ══════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <span>Pakistan Constitution RAG · Hybrid Structure-Aware Legal Intelligence</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Powered by ChromaDB + OpenRouter</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

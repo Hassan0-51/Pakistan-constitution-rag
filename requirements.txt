@@ -1,0 +1,17 @@
+# Core dependencies
+python-dotenv>=1.0.0
+pypdf>=4.0.0
+openai>=1.30.0
+chromadb>=0.5.0
+sentence-transformers>=2.7.0
+numpy>=1.26.0
+
+# FastAPI server
+fastapi[standard]>=0.111.0
+uvicorn[standard]>=0.30.0
+
+# Google Gemini (used only for environment check script)
+google-genai>=0.3.0
+
+# Optional: DOCX support (uncomment if needed)
+# python-docx>=1.1.0

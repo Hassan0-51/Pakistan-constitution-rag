@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables (NEVER commit real keys)
+.env
+
+# Vector store (large binary files — rebuild locally)
+chroma_db/
+
+# Generated pipeline outputs (too large for Git)
+output/
+
+# Logs
+logs/
+
+# Data (PDF is tracked; add to .gitignore if > 100 MB)
+# data/
+
+# IDE / OS artifacts
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
